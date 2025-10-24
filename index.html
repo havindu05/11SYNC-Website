@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>11 Sync Tech — Problem Solving through Engineering</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --accent: #00ff99;
+            --accent-dark: #00cc7a;
+            --accent-glow: rgba(0, 255, 153, 0.3);
+            --text-light: #e8f5e9;
+            --bg-dark: #020202;
+            --card-bg: rgba(15, 15, 15, 0.75);
+        }
+
+        body {
+            background: radial-gradient(circle at top, #001100 0%, #000000 80%);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 255, 136, 0.1);
+            transition: 0.3s;
+        }
+
+        nav.scrolled {
+            background: rgba(0, 0, 0, 0.9);
+            border-color: var(--accent-dark);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 800;
+            background: linear-gradient(90deg, #00ff99, #00ccff, #00ff99);
+            background-size: 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textGradient 6s ease infinite;
+        }
+
+        @keyframes textGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .glow-btn {
+            background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+            color: #000;
+            font-weight: 700;
+            transition: 0.3s;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .glow-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 0 25px var(--accent);
+        }
+
+        section {
+            position: relative;
+        }
+
+        .card-hover {
+            backdrop-filter: blur(12px);
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 255, 153, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.03);
+            border-color: var(--accent);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        .team-card img {
+            height: 280px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease, filter 0.4s ease;
+        }
+
+        .team-card:hover img {
+            transform: scale(1.08);
+            filter: brightness(1.15);
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .scroll-down span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: bounce-dot 1.5s infinite;
+        }
+
+        .scroll-down span:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .scroll-down span:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes bounce-dot {
+
+            0%,
+            80%,
+            100% {
+                transform: translateY(0);
+                opacity: 0.6;
+            }
+
+            40% {
+                transform: translateY(10px);
+                opacity: 1;
+            }
+        }
+
+        footer {
+            border-top: 1px solid rgba(0, 255, 136, 0.1);
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 0;
+            text-align: center;
+            color: #a1f0c2;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--accent);
+            transition: 0.3s;
+        }
+
+        footer a:hover {
+            color: #fff;
+            text-shadow: 0 0 8px var(--accent);
+        }
+    </style>
+</head>
+
+<body>
+    <nav id="navbar" class="fixed top-0 w-full z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-5 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <img src="images/Logo.png" alt="11 Sync Tech Logo"
+                    class="w-10 h-10 rounded-full border-2 border-green-400">
+                <div>
+                    <div class="text-lg font-bold text-white">11 Sync Tech</div>
+                    <div class="text-xs text-green-300 -mt-1">11 Minds. 1 Code. Endless Innovation.</div>
+                </div>
+            </div>
+            <div class="hidden md:flex space-x-6 text-green-200 font-medium">
+                <a href="#page-home" class="hover:text-green-400">Home</a>
+                <a href="#page-about" class="hover:text-green-400">About</a>
+                <a href="#page-services" class="hover:text-green-400">Services</a>
+                <a href="#page-projects" class="hover:text-green-400">Projects</a>
+                <a href="#page-team" class="hover:text-green-400">Team</a>
+                <a href="#page-contact" class="hover:text-green-400">Contact</a>
+            </div>
+            <button id="mobile-btn" class="md:hidden text-green-400">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-black/90 text-center py-4">
+            <a href="#page-home" class="block py-2 text-green-200 hover:text-green-400">Home</a>
+            <a href="#page-about" class="block py-2 text-green-200 hover:text-green-400">About</a>
+            <a href="#page-services" class="block py-2 text-green-200 hover:text-green-400">Services</a>
+            <a href="#page-projects" class="block py-2 text-green-200 hover:text-green-400">Projects</a>
+            <a href="#page-team" class="block py-2 text-green-200 hover:text-green-400">Team</a>
+            <a href="#page-contact" class="block py-2 text-green-200 hover:text-green-400">Contact</a>
+        </div>
+    </nav>
+
+    <section id="page-home" class="h-screen flex flex-col justify-center items-center text-center relative">
+        <div class="max-w-5xl px-4" data-aos="fade-up">
+            <h1 class="hero-title mb-6">Problem Solving. Engineering Solutions.</h1>
+            <p class="text-green-100 text-lg mb-8">
+                We are <strong>11 Sync Tech</strong> — 11 innovators from iCET building real-world engineering
+                solutions.
+            </p>
+            <div>
+                <a href="#page-contact" class="glow-btn px-7 py-3 rounded-full mr-3 inline-block">Get Started</a>
+                <a href="#page-about"
+                    class="border border-green-400 text-green-200 px-7 py-3 rounded-full hover:bg-green-900 inline-block">Learn
+                    More</a>
+            </div>
+        </div>
+
+        <div class="scroll-down mt-10">
+            <span></span><span></span><span></span>
+        </div>
+    </section>
+
+    <section id="page-about" class="py-20 bg-black/80 text-center" data-aos="fade-up">
+        <h2 class="text-3xl font-bold mb-4 text-white">About 11 Sync Tech</h2>
+        <p class="text-green-100 max-w-3xl mx-auto mb-10">
+            Every idea at 11 Sync Tech begins with curiosity. We design, build, and deliver solutions that blend
+            creativity, precision, and innovation.
+        </p>
+        <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto px-4">
+            <div class="card-hover p-6 rounded-2xl">
+                <div class="text-4xl mb-3">🧠</div>
+                <h3 class="text-xl font-semibold mb-2">Insight-Driven</h3>
+                <p>We dive deep into every challenge to craft meaningful impact.</p>
+            </div>
+            <div class="card-hover p-6 rounded-2xl">
+                <div class="text-4xl mb-3">⚙️</div>
+                <h3 class="text-xl font-semibold mb-2">Built to Scale</h3>
+                <p>Scalable, reliable, and optimized engineering for the future.</p>
+            </div>
+            <div class="card-hover p-6 rounded-2xl">
+                <div class="text-4xl mb-3">🤝</div>
+                <h3 class="text-xl font-semibold mb-2">Collaborative Mindset</h3>
+                <p>Strong teamwork defines every project we deliver.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-services" class="py-20 text-center" data-aos="fade-up">
+        <h2 class="text-3xl font-bold mb-4 text-white">Our Services</h2>
+        <p class="text-green-100 mb-10 max-w-3xl mx-auto">
+            From software to AI-powered automation, we create systems that solve real-world business problems.
+        </p>
+        <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto px-4">
+            <div class="card-hover p-6 rounded-2xl">
+                <div class="text-4xl mb-3">💻</div>
+                <h3 class="text-xl font-semibold mb-2">Software Engineering</h3>
+                <p>Tailored digital solutions with performance and precision.</p>
+            </div>
+            <div class="card-hover p-6 rounded-2xl">
+                <div class="text-4xl mb-3">🤖</div>
+                <h3 class="text-xl font-semibold mb-2">AI & Automation</h3>
+                <p>Intelligent automation to optimize workflow efficiency.</p>
+            </div>
+            <div class="card-hover p-6 rounded-2xl">
+                <div class="text-4xl mb-3">📱</div>
+                <h3 class="text-xl font-semibold mb-2">App Development</h3>
+                <p>Cross-platform mobile apps with stunning UX and performance.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-projects" class="py-20 bg-black/80 text-center" data-aos="fade-up">
+        <h2 class="text-3xl font-bold mb-6 text-white">11 SYNC TECH</h2>
+        <p class="text-green-100 mb-10 max-w-3xl mx-auto">
+            Showcasing our creative engineering — turning bold ideas into impactful digital realities.
+        </p>
+        <div class="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto px-4">
+            <div class="card-hover rounded-2xl overflow-hidden team-card">
+                <img src="images/group1.png" alt="Project 1">
+                <div class="p-5 text-left">
+                    <h3 class="text-xl font-semibold mb-2 text-green-300">One Team One Goal</h3>
+                    <p class="text-green-100 text-sm">11 Sync Tech is a passionate team of eleven innovative engineering
+                        students united by one goal  problem solving through technology.
+                        We collaborate to design, develop, and deliver creative software solutions that turn ideas into
+                        impactful digital systems..</p>
+                </div>
+            </div>
+            <div class="card-hover rounded-2xl overflow-hidden team-card">
+                <img src="images/group2.jpg" alt="Project 2">
+                <div class="p-5 text-left">
+                    <h3 class="text-xl font-semibold mb-2 text-green-300">Creative Thinking</h3>
+                    <p class="text-green-100 text-sm">At 11 Sync Tech, creative thinking is at the heart of everything
+                        we do.
+                        We approach every challenge with an open mind, transforming ideas into innovative engineering
+                        solutions. Our team believes that creativity isn’t just about imagination  it’s about
+                        reimagining possibilities, experimenting boldly, and crafting unique solutions that make a real
+                        impact</p>
+                </div>
+            </div>
+            <div class="card-hover rounded-2xl overflow-hidden team-card">
+                <img src="images/group3.jpg" alt="Project 3">
+                <div class="p-5 text-left">
+                    <h3 class="text-xl font-semibold mb-2 text-green-300">Feild Visit</h3>
+                    <p class="text-green-100 text-sm">At 11 Sync Tech, we combine deep study, research, and hands-on
+                        experience to deliver smart, practical solutions. 
+                        Every project we build reflects our strong technical knowledge, teamwork, and innovative mindset
+                        turning what we’ve learned into real-world engineering excellence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-team" class="py-20 text-center" data-aos="fade-up">
+        <h2 class="text-3xl font-bold mb-4 text-white">Our Team</h2>
+        <p class="text-green-100 mb-10">Meet the brilliant minds behind 11 Sync Tech.</p>
+        <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-6xl mx-auto px-4">
+            <div class="card-hover rounded-2xl overflow-hidden team-card">
+                <img src="images/pramudya.png" alt="Team Member 1">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold">Pramudya Weerakoon</h3>
+                    <p class="text-green-300 text-sm">Team Leader</p>
+                </div>
+            </div>
+            <div class="card-hover rounded-2xl overflow-hidden team-card">
+                <img src="images/inshaf.png" alt="Team Member 2">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold">Mohomed Inshaf</h3>
+                    <p class="text-green-300 text-sm">Business Analyst</p>
+                </div>
+            </div>
+            <div class="card-hover rounded-2xl overflow-hidden team-card">
+                <img src="images/pasindu.png" alt="Team Member 3">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold">Pasindu Pramod</h3>
+                    <p class="text-green-300 text-sm">Project Manager</p>
+                </div>
+            </div>
+            <div class="card-hover rounded-2xl overflow-hidden team-card">
+                <img src="images/sithija.png" alt="Team Member 4">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold">Sithija Harshana</h3>
+                    <p class="text-green-300 text-sm">Quality Asurance</p>
+                </div>
+            </div>
+            <div class="card-hover rounded-2xl overflow-hidden team-card">
+                <img src="images/havindu.png" alt="Team Member 5">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold">Havindu Binduhewa</h3>
+                    <p class="text-green-300 text-sm">Frontend Developer</p>
+                </div>
+            </div>
+            <div class="card-hover rounded-2xl overflow-hidden team-card">
+                <img src="images/ranali.png" alt="Team Member 6">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold">Chamathka Ranalai</h3>
+                    <p class="text-green-300 text-sm">Frontend Developer</p>
+                </div>
+            </div>
+            <div class="card-hover rounded-2xl overflow-hidden team-card">
+                <img src="images/sabith.png" alt="Team Member 7">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold">Sabith Ahamed</h3>
+                    <p class="text-green-300 text-sm">Backend Developer</p>
+                </div>
+            </div>
+            <div class="card-hover rounded-2xl overflow-hidden team-card">
+                <img src="images/praveen.jpg" alt="Team Member 8">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold">Praveen Akarshana</h3>
+                    <p class="text-green-300 text-sm">Backend Developer</p>
+                </div>
+            </div>
+            <div class="card-hover rounded-2xl overflow-hidden team-card">
+                <img src="images/susiru.png" alt="Team Member 9">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold">Susiru Sanchitha</h3>
+                    <p class="text-green-300 text-sm">Backend Developer</p>
+                </div>
+            </div>
+            <div class="card-hover rounded-2xl overflow-hidden team-card">
+                <img src="images/lakindu.png" alt="Team Member 10">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold">lakindu Abeysekara</h3>
+                    <p class="text-green-300 text-sm">Backend Developer</p>
+                </div>
+            </div>
+            <div class="card-hover rounded-2xl overflow-hidden team-card">
+                <img src="images/nilupul.png" alt="Team Member 11">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold">Nilupul Sudehs</h3>
+                    <p class="text-green-300 text-sm">Backend Developer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-contact" class="py-20 bg-black/80 text-center" data-aos="fade-up">
+        <h2 class="text-3xl font-bold mb-6 text-white">Contact Us</h2>
+        <p class="text-green-100 mb-8">Get in touch with <span class="text-green-400 font-semibold">11 Sync Tech</span>
+            today!</p>
+        <a href="mailto:11synctech@gmail.com" class="glow-btn px-8 py-3 rounded-full inline-block">Email Us</a>
+    </section>
+
+    <footer>
+        © 2025 <strong>11 Sync Tech</strong> — Problem Solving through Engineering.
+        <br><a href="#page-home">Back to Top ↑</a>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 900, once: true });
+
+        document.getElementById("mobile-btn").addEventListener("click", () => {
+            document.getElementById("mobile-menu").classList.toggle("hidden");
+        });
+
+        window.addEventListener("scroll", () => {
+            const nav = document.getElementById("navbar");
+            if (window.scrollY > 50) nav.classList.add("scrolled");
+            else nav.classList.remove("scrolled");
+        });
+    </script>
+</body>
+
+</html>
